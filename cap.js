@@ -56,7 +56,7 @@ function division(a, b) {
         if (b === 0) {
             reject("Not divided by zero")
         } else {
-            setTimeout(function() {
+            setTimeout(function () {
                 resolve(a % b);
             }, 5000);
         }
@@ -66,6 +66,22 @@ function division(a, b) {
 division(10, 4).then(data => {
     console.log("Result:", data)
     console.log("----")
+
+    division(10, 4).then(data => {
+        console.log("Result:", data)
+        console.log("----")
+
+        division(10, 4).then(data => {
+            console.log("Result:", data)
+            console.log("----")
+        }).catch(err => {
+            console.log("Error division:", err)
+        })
+    }).catch(err => {
+        console.log("Error division:", err)
+    })
 }).catch(err => {
     console.log("Error division:", err)
 })
+
+// Promise hell

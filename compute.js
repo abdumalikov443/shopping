@@ -16,10 +16,30 @@ function division(a, b, callback) {
 
 
 // call
-division(11, 0, function (err, data) {
+division(11, 3, function (err, data) {
     if (err) console.log('ERROR:', err);
     else {
         console.log('RESULT:', data);
         console.log('...');
+
+        division(11, 4, function (err, data) {
+            if (err) console.log('ERROR:', err);
+            else {
+                console.log('RESULT:', data);
+                console.log('...');
+
+                division(21, 8, function (err, data) {
+                    if (err) console.log('ERROR:', err);
+                    else {
+                        console.log('RESULT:', data);
+                        console.log('...');
+
+                        
+                    }
+                });
+            }
+        });
     }
 });
+
+// Callback hell
